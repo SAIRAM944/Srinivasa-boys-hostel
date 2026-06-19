@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Student Registration | Srinivasa Boys Hostel
+    </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div id="site-nav">
+    </div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <h1>
+            Student Registration
+          </h1>
+          <p>
+            Complete your details to receive your automatic student ID and continue to payment.
+          </p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <form id="registrationForm" class="glass form-card" novalidate>
+            <div id="formNotice" class="notice">
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>
+                  Student Name
+                </label>
+                <input class="input" type="text" name="studentName" required>
+              </div>
+              <div class="field">
+                <label>
+                  Father Name
+                </label>
+                <input class="input" type="text" name="fatherName" required>
+              </div>
+              <div class="field">
+                <label>
+                  Mother Name
+                </label>
+                <input class="input" type="text" name="motherName" required>
+              </div>
+              <div class="field">
+                <label>
+                  Email Address
+                </label>
+                <input class="input" type="email" name="email" required>
+              </div>
+              <div class="field">
+                <label>
+                  Student Phone Number
+                </label>
+                <input class="input" type="tel" inputmode="numeric" name="studentPhone" maxlength="10" placeholder="10-digit mobile number" required>
+              </div>
+              <div class="field">
+                <label>
+                  Parent Phone Number
+                </label>
+                <input class="input" type="tel" inputmode="numeric" name="parentPhone" maxlength="10" placeholder="10-digit mobile number" required>
+              </div>
+              <div class="field">
+                <label>
+                  College Name
+                </label>
+                <input class="input" type="text" name="collegeName" required>
+              </div>
+              <div class="field">
+                <label>
+                  Course
+                </label>
+                <input class="input" type="text" name="course" required>
+              </div>
+              <div class="field">
+                <label>
+                  Branch
+                </label>
+                <input class="input" type="text" name="branch" required>
+              </div>
+              <div class="field">
+                <label>
+                  Year
+                </label>
+                <select class="input" name="year" required>
+                  <option value="">
+                    Select year
+                  </option>
+                  <option>
+                    1st Year
+                  </option>
+                  <option>
+                    2nd Year
+                  </option>
+                  <option>
+                    3rd Year
+                  </option>
+                  <option>
+                    4th Year
+                  </option>
+                </select>
+              </div>
+              <div class="field">
+                <label>
+                  Room Type
+                </label>
+                <select class="input" name="roomType" required>
+                  <option value="">
+                    Select room type
+                  </option>
+                  <option>
+                    3 Sharing AC Room
+                  </option>
+                  <option>
+                    3 Sharing Non-AC Room
+                  </option>
+                  <option>
+                    4 Sharing AC Room
+                  </option>
+                  <option>
+                    4 Sharing Non-AC Room
+                  </option>
+                </select>
+              </div>
+              <div class="field">
+                <label>
+                  Joining Date
+                </label>
+                <input class="input" type="date" name="joiningDate" required>
+              </div>
+              <div class="field full">
+                <button class="btn" type="submit">
+                  Register & Continue to Payment
+                  <i class="fa-solid fa-arrow-right">
+                  </i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer">
+    </div>
+    <script src="js/app.js">
+    </script>
+  </body>
+</html>

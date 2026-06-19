@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Admin Login | Srinivasa Boys Hostel
+    </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+  </head>
+  <body>
+    <main class="admin-login">
+      <form class="glass login-card" id="loginForm">
+        <span class="logo">
+          SBH
+        </span>
+        <h1>
+          Admin Login
+        </h1>
+        <p>
+          Secure hostel management access
+        </p>
+        <div id="loginNotice" class="notice">
+        </div>
+        <label>
+          Username
+        </label>
+        <input class="input" name="username" autocomplete="username" required>
+        <br>
+        <br>
+        <label>
+          Password
+        </label>
+        <input class="input" type="password" name="password" autocomplete="current-password" minlength="8" required>
+        <br>
+        <br>
+        <button class="btn" style="width:100%">
+          Sign In
+          <i class="fa-solid fa-arrow-right-to-bracket">
+          </i>
+        </button>
+        <p>
+          <a href="index.html">
+            ← Return to website
+          </a>
+        </p>
+      </form>
+    </main>
+    <script src="js/admin.js">
+    </script>
+  </body>
+</html>

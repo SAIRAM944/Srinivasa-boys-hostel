@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Dashboard | Srinivasa Boys Hostel
+    </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js">
+    </script>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="admin.html">
+          <span class="logo">
+            SBH
+          </span>
+          <span>
+            Hostel Admin
+          </span>
+        </a>
+        <nav class="side-links">
+          <a class="active" href="#dashboard">
+            <i class="fa-solid fa-chart-line">
+            </i>
+            Dashboard
+          </a>
+          <a href="#students">
+            <i class="fa-solid fa-users">
+            </i>
+            Students
+          </a>
+          <a href="#rooms">
+            <i class="fa-solid fa-bed">
+            </i>
+            Rooms & Allocation
+          </a>
+          <a href="#payments">
+            <i class="fa-solid fa-receipt">
+            </i>
+            Payments
+          </a>
+          <a href="#announcements">
+            <i class="fa-solid fa-bullhorn">
+            </i>
+            Announcements
+          </a>
+          <a href="#" id="logout">
+            <i class="fa-solid fa-right-from-bracket">
+            </i>
+            Logout
+          </a>
+        </nav>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-head">
+          <div>
+            <button class="icon-btn admin-mobile" id="adminMenu">
+              <i class="fa-solid fa-bars">
+              </i>
+            </button>
+            <h1>
+              Hostel Dashboard
+            </h1>
+            <span class="muted">
+              Monitor occupancy, payments and student records.
+            </span>
+          </div>
+          <button class="icon-btn" id="adminTheme">
+            <i class="fa-solid fa-moon">
+            </i>
+          </button>
+        </header>
+        <div id="adminNotice" class="notice">
+        </div>
+        <section class="admin-view active" id="dashboard">
+          <div class="grid grid-4 stats" id="stats">
+          </div>
+          <div class="grid grid-2">
+            <article class="glass panel chart-box">
+              <div class="panel-head">
+                <h2>
+                  Monthly Revenue
+                </h2>
+              </div>
+              <canvas id="revenueChart">
+              </canvas>
+            </article>
+            <article class="glass panel chart-box">
+              <div class="panel-head">
+                <h2>
+                  Occupancy By Room Type
+                </h2>
+              </div>
+              <canvas id="occupancyChart">
+              </canvas>
+            </article>
+          </div>
+        </section>
+        <section class="admin-view" id="students">
+          <article class="glass panel">
+            <div class="panel-head">
+              <h2>
+                Student Records
+              </h2>
+              <div class="toolbar">
+                <input class="input" id="studentSearch" placeholder="Search ID, name or phone">
+                <button class="btn" id="searchBtn">
+                  Search
+                </button>
+                <button class="btn btn-outline" id="studentCsv">
+                  CSV Report
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      Student ID
+                    </th>
+                    <th>
+                      Name
+                    </th>
+                    <th>
+                      Phone
+                    </th>
+                    <th>
+                      Room Type
+                    </th>
+                    <th>
+                      Room
+                    </th>
+                    <th>
+                      Status
+                    </th>
+                    <th>
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="studentRows">
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="admin-view" id="rooms">
+          <article class="glass panel">
+            <div class="panel-head">
+              <h2>
+                Room Occupancy & Vacancies
+              </h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      Room
+                    </th>
+                    <th>
+                      Type
+                    </th>
+                    <th>
+                      Capacity
+                    </th>
+                    <th>
+                      Occupied
+                    </th>
+                    <th>
+                      Available
+                    </th>
+                    <th>
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="roomRows">
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="glass panel">
+            <div class="panel-head">
+              <h2>
+                Allocate Room
+              </h2>
+            </div>
+            <form id="allocationForm" class="toolbar">
+              <input class="input" name="studentId" placeholder="Student ID" required>
+              <select class="input" name="roomNumber" id="allocationRoom" required>
+                <option value="">
+                  Choose available room
+                </option>
+              </select>
+              <button class="btn">
+                Allocate Room
+              </button>
+            </form>
+          </article>
+        </section>
+        <section class="admin-view" id="payments">
+          <article class="glass panel">
+            <div class="panel-head">
+              <h2>
+                Payment History
+              </h2>
+              <button class="btn btn-outline" id="paymentCsv">
+                CSV Report
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      Receipt
+                    </th>
+                    <th>
+                      Student ID
+                    </th>
+                    <th>
+                      Name
+                    </th>
+                    <th>
+                      Room
+                    </th>
+                    <th>
+                      Amount
+                    </th>
+                    <th>
+                      Mode
+                    </th>
+                    <th>
+                      Date
+                    </th>
+                    <th>
+                      PDF
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="paymentRows">
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="admin-view" id="announcements">
+          <article class="glass panel">
+            <div class="panel-head">
+              <h2>
+                Post Announcement
+              </h2>
+            </div>
+            <form id="announcementForm" class="form-grid">
+              <div>
+                <label>
+                  Title
+                </label>
+                <input class="input" name="title" required>
+              </div>
+              <div>
+                <label>
+                  Message
+                </label>
+                <input class="input" name="message" required>
+              </div>
+              <div class="field full">
+                <button class="btn">
+                  Publish Announcement
+                </button>
+              </div>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="js/admin.js">
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Payment | Srinivasa Boys Hostel
+    </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div id="site-nav">
+    </div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <h1>
+            Hostel Payment
+          </h1>
+          <p>
+            Record your payment securely and receive a printable PDF receipt instantly.
+          </p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <form id="paymentForm" class="glass form-card">
+            <div id="paymentNotice" class="notice">
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>
+                  Student ID
+                </label>
+                <div style="display:flex;gap:8px">
+                  <input class="input" name="studentId" required>
+                  <button type="button" id="lookupStudent" class="btn">
+                    Find
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label>
+                  Student Name
+                </label>
+                <input class="input" name="studentName" readonly>
+              </div>
+              <div class="field">
+                <label>
+                  Room Number
+                </label>
+                <input class="input" name="roomNumber" readonly>
+              </div>
+              <div class="field">
+                <label>
+                  Room Type
+                </label>
+                <input class="input" name="roomType" readonly>
+              </div>
+              <div class="field">
+                <label>
+                  Amount (₹)
+                </label>
+                <input class="input" type="number" name="amount" min="1" required>
+              </div>
+              <div class="field">
+                <label>
+                  Payment Mode
+                </label>
+                <select class="input" name="paymentMode" required>
+                  <option value="">
+                    Choose payment mode
+                  </option>
+                  <option>
+                    PhonePe
+                  </option>
+                  <option>
+                    Google Pay
+                  </option>
+                  <option>
+                    Paytm
+                  </option>
+                  <option>
+                    Cash
+                  </option>
+                </select>
+              </div>
+              <div class="field">
+                <label>
+                  Payment Date
+                </label>
+                <input class="input" type="date" name="paymentDate" required>
+              </div>
+              <div class="field full">
+                <button class="btn" type="submit">
+                  Confirm Payment
+                  <i class="fa-solid fa-receipt">
+                  </i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer">
+    </div>
+    <script src="js/app.js">
+    </script>
+  </body>
+</html>
